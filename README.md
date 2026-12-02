@@ -1,1 +1,35 @@
-# totk-qmenu-patch
+# TotK Recomp · Ability Wheel Mouse Fix
+
+A Windows patch for keyboard and mouse players. Hold **Q** and move the mouse toward an ability at your own pace. When you stop moving, the arrow stays where you left it. You can keep the mouse cursor enabled for inventory and menus.
+
+**[Download the Windows patcher (.zip)](https://github.com/Spawnshade/totk-qmenu-patch/raw/refs/heads/main/QMenuPatch-v2-Windows.zip)** · [View the C# source](QMenuPatch.cs)
+
+## Install
+
+1. Close TotK Recomp and extract the ZIP into the folder containing `totk.exe`.
+2. Run `QMenuPatch.exe` once. It saves a backup and prints its filename.
+3. Start `totk.exe` as usual. In Controls, use **Direct** mouse mode and enable the menu cursor.
+
+To check the fix, hold Q, slowly move toward an ability, then stop with Q still held. The arrow should stay in position. Open the inventory to check that the pointer is available there too.
+
+## Compatibility and removal
+
+Tested with Windows x64, TotK Recomp **0.5.1+889da4e7** and game **1.4.3**. The patcher uses the LLVM tool included at `build-kit/llvm/bin/llvm-objdump.exe`. It searches for the relevant input instructions and exits if it cannot identify them uniquely. Compatibility with later releases depends on their input code.
+
+To undo the patch, close the game and restore the backup named by the patcher as `totk.exe`. Use the backup from the same build. If an update replaces the executable, test the wheel first and reapply only if needed.
+
+## What changes
+
+In the affected build, a slow swipe barely deflects the arrow and stopping the mouse recenters it, even while the selected ability stays highlighted. Disabling the menu cursor restores distance-based wheel input but also removes the inventory pointer.
+
+In `poll_merged`, the L-button branch (Q by default) selects the existing ability-wheel input mode. A zero result from `menu_cursor_shortcut()` clears that selection. The patch changes five bytes to skip this check for the L branch. Other actions that use L may also be affected.
+
+## Build from source
+
+From the repository folder in Windows PowerShell, run:
+
+```powershell
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:exe /out:QMenuPatch.exe QMenuPatch.cs
+```
+
+[MIT license](LICENSE)
