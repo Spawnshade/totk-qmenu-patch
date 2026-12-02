@@ -4,6 +4,14 @@ A Windows patch for keyboard and mouse players. Hold **Q** and move the mouse to
 
 **[Download the Windows patcher (.zip)](https://github.com/Spawnshade/totk-qmenu-patch/raw/refs/heads/main/QMenuPatch-v2-Windows.zip)** · [View the C# source](QMenuPatch.cs)
 
+## Before and after
+
+| Before the patch | After the patch |
+| --- | --- |
+| ![Ability wheel arrow returning toward the center](media/before.gif) | ![Ability wheel arrow holding its position](media/after.gif) |
+
+Watch the small arrow inside the wheel. Before the patch, it springs back even though the ability stays highlighted. After the patch, it holds its position when the mouse stops.
+
 ## Install
 
 1. Close TotK Recomp and extract the ZIP into the folder containing `totk.exe`.
