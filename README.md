@@ -4,6 +4,10 @@ A Windows patch for keyboard and mouse players. Hold **Q** and move the mouse to
 
 **[Download the Windows patcher (.zip)](https://github.com/Spawnshade/totk-qmenu-patch/raw/refs/heads/main/QMenuPatch-v2-Windows.zip)** · [View the C# source](QMenuPatch.cs)
 
+**Quick install** — Close the game, extract the ZIP next to `totk.exe`, run `QMenuPatch.exe` once, then start `totk.exe` as usual.
+
+**Tested on Windows x64** · TotK Recomp `0.5.1+889da4e7` · Game version `1.4.3`
+
 ## Before and after
 
 | Before the patch | After the patch |
