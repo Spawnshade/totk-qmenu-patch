@@ -36,6 +36,18 @@ In the affected build, a slow swipe barely deflects the arrow and stopping the m
 
 In `poll_merged`, the L-button branch (Q by default) selects the existing ability-wheel input mode. A zero result from `menu_cursor_shortcut()` clears that selection. The patch changes five bytes to skip this check for the L branch. Other actions that use L may also be affected.
 
+## Verify a release
+
+The [release workflow](.github/workflows/release.yml) compiles `QMenuPatch.cs` on a GitHub-hosted Windows runner whenever the version in [VERSION](VERSION) changes on `main`. Each successful release includes a link to its build log, the source commit, the Windows ZIP and `SHA256SUMS.txt`.
+
+Download the ZIP and checksum file from the **same release**. In the download folder, run:
+
+```powershell
+Get-FileHash .\QMenuPatch-Windows.zip -Algorithm SHA256
+```
+
+Compare the result with the ZIP entry in `SHA256SUMS.txt`. The second entry is for the extracted executable.
+
 ## Build from source
 
 From the repository folder in Windows PowerShell, run:
