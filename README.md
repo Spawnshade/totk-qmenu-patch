@@ -2,7 +2,7 @@
 
 A Windows patch for keyboard and mouse players. Hold **Q** and move the mouse toward an ability at your own pace. When you stop moving, the arrow stays where you left it. You can keep the mouse cursor enabled for inventory and menus.
 
-**[Download the Windows patcher (.zip)](https://github.com/Spawnshade/totk-qmenu-patch/raw/refs/heads/main/QMenuPatch-v2-Windows.zip)** · [View the C# source](QMenuPatch.cs)
+**[Download the Windows patcher (.zip)](https://github.com/Spawnshade/totk-qmenu-patch/releases/latest/download/QMenuPatch-Windows.zip)** · [View the C# source](QMenuPatch.cs)
 
 **Quick install** — Close the game, extract the ZIP next to `totk.exe`, run `QMenuPatch.exe` once, then start `totk.exe` as usual.
 
